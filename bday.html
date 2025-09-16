@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mom!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5d9ff, #c9f4ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #d64bd6;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .heart {
+            color: #ff4d88;
+        }
+        
+        .flowers {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .flower1 { top: 10px; left: 20px; transform: rotate(-30deg); }
+        .flower2 { bottom: 15px; right: 25px; transform: rotate(20deg); }
+        
+        button {
+            background: #d64bd6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #b832b8;
+            transform: scale(1.05);
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff4ff;
+            border-radius: 10px;
+            border-left: 4px solid #d64bd6;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="flowers flower1">🌸</div>
+        <div class="flowers flower2">🌹</div>
+        
+        <h1 class="float">Happy Birthday, Mamma!</h1>
+        
+        <p>Dear Mamma,</p>
+        
+        <p>On your special day, I want you to know how much you mean to me. You are my guiding star, my source of strength, and my biggest supporter.</p>
+        
+        <p>Thank you for your endless love, sacrifices, and the warmth you've always provided. You deserve all the happiness in the world!</p>
+        
+        <p>Wishing you a day filled with joy, laughter, and all the things you love most.</p>
+        
+        <p>With all my love,</p>
+        <p>Your <span class="heart">❤️</span> Babin</p>
+        
+        <button onclick="showMessage()">Click here</button>
+        
+        <div id="specialMessage" class="hidden-message">
+            <p>No matter how old I get, I'll always be your little one. Thank you for everything, today and always. I love you more than words can express!</p>
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            const message = document.getElementById('specialMessage');
+            message.style.display = 'block';
+            
+            // Create floating hearts
+            for (let i = 0; i < 15; i++) {
+                createHeart();
+            }
+        }
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            heart.style.pointerEvents = 'none';
+            
+            document.body.appendChild(heart);
+            
+            // Animation
+            const duration = Math.random() * 3 + 3;
+            
+            heart.animate([
+                { transform: 'translateY(0)', opacity: 1 },
+                { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            });
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
